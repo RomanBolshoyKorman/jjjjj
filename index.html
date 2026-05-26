@@ -1,0 +1,767 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Отзывы выпускников | Автошкола "ПРОдвижение" Красноярск</title>
+    <meta name="description" content="Реальные отзывы выпускников автошколы ПРОдвижение в Красноярске. Узнайте мнение наших учеников о качестве обучения и инструкторах.">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc;
+            color: #1A2C3E;
+            line-height: 1.5;
+            scroll-behavior: smooth;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* Header */
+        header {
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(2px);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px 0;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+        }
+
+        .logo-icon {
+            background: #E83C2E;
+            width: 42px;
+            height: 42px;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            color: white;
+            box-shadow: 0 8px 14px rgba(232, 60, 46, 0.2);
+        }
+
+        .logo h1 {
+            font-size: 1.5rem;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            color: #1A2C3E;
+        }
+
+        .logo span {
+            color: #E83C2E;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 32px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            font-weight: 600;
+            color: #1F2A40;
+            transition: 0.2s;
+            font-size: 1rem;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: #E83C2E;
+        }
+
+        .btn-header {
+            background: #E83C2E;
+            color: white;
+            border: none;
+            padding: 10px 24px;
+            border-radius: 40px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .btn-header:hover {
+            background: #c02c1f;
+            transform: scale(1.02);
+        }
+
+        /* Hero Section */
+        .hero-reviews {
+            background: linear-gradient(135deg, #E83C2E 0%, #c02c1f 100%);
+            padding: 60px 0 80px;
+            color: white;
+            text-align: center;
+        }
+
+        .hero-reviews h1 {
+            font-size: 3rem;
+            font-weight: 800;
+            margin-bottom: 16px;
+        }
+
+        .hero-reviews p {
+            font-size: 1.2rem;
+            opacity: 0.95;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .breadcrumb {
+            margin-top: 24px;
+            font-size: 0.9rem;
+        }
+
+        .breadcrumb a {
+            color: rgba(255,255,255,0.8);
+            text-decoration: none;
+        }
+
+        .breadcrumb a:hover {
+            color: white;
+        }
+
+        /* Rating Stats */
+        .rating-stats {
+            background: white;
+            padding: 40px 0;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .stats-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 40px;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .overall-rating {
+            text-align: center;
+        }
+
+        .overall-rating .rating-number {
+            font-size: 4rem;
+            font-weight: 800;
+            color: #E83C2E;
+        }
+
+        .overall-rating .stars {
+            color: #FFB800;
+            font-size: 1.2rem;
+            margin: 8px 0;
+        }
+
+        .rating-bars {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .rating-bar-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 12px;
+        }
+
+        .rating-bar-label {
+            width: 60px;
+            font-weight: 600;
+        }
+
+        .rating-bar-bg {
+            flex: 1;
+            height: 10px;
+            background: #e2e8f0;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .rating-bar-fill {
+            height: 100%;
+            background: #FFB800;
+            border-radius: 10px;
+        }
+
+        .rating-bar-count {
+            width: 40px;
+            color: #64748b;
+            font-size: 0.85rem;
+        }
+
+        /* Filters */
+        .filters-section {
+            background: white;
+            padding: 24px 0;
+            border-bottom: 1px solid #e2e8f0;
+            position: sticky;
+            top: 80px;
+            z-index: 90;
+        }
+
+        .filters-wrapper {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .filter-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .filter-select {
+            padding: 10px 20px;
+            border: 1px solid #e2e8f0;
+            border-radius: 40px;
+            font-family: inherit;
+            font-size: 0.9rem;
+            background: white;
+            cursor: pointer;
+        }
+
+        .filter-btn {
+            padding: 10px 20px;
+            border-radius: 40px;
+            border: 1px solid #e2e8f0;
+            background: white;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            text-decoration: none;
+            display: inline-block;
+            font-size: 0.9rem;
+        }
+
+        .filter-btn.active,
+        .filter-btn:hover {
+            background: #E83C2E;
+            color: white;
+            border-color: #E83C2E;
+        }
+
+        .reset-btn {
+            background: #f1f5f9;
+            color: #475569;
+        }
+
+        /* Reviews Grid */
+        .reviews-section {
+            padding: 60px 0;
+        }
+
+        .reviews-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
+            gap: 30px;
+        }
+
+        .review-card {
+            background: white;
+            border-radius: 24px;
+            padding: 24px;
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.05);
+            transition: transform 0.2s;
+        }
+
+        .review-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 35px rgba(0, 0, 0, 0.1);
+        }
+
+        .review-header {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 16px;
+        }
+
+        .review-avatar {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        .review-info h4 {
+            font-size: 1.1rem;
+            margin-bottom: 4px;
+        }
+
+        .review-date {
+            font-size: 0.75rem;
+            color: #94a3b8;
+        }
+
+        .verified-badge {
+            display: inline-block;
+            background: #e8f5e9;
+            color: #2e7d32;
+            font-size: 0.7rem;
+            padding: 2px 8px;
+            border-radius: 20px;
+            margin-left: 8px;
+        }
+
+        .review-stars {
+            color: #FFB800;
+            margin-bottom: 12px;
+        }
+
+        .review-text {
+            color: #334155;
+            line-height: 1.6;
+            margin: 16px 0;
+        }
+
+        .review-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 16px;
+            padding-top: 16px;
+            border-top: 1px solid #e2e8f0;
+            font-size: 0.85rem;
+            color: #64748b;
+        }
+
+        .review-meta span i {
+            margin-right: 6px;
+            color: #E83C2E;
+        }
+
+        /* Add Review Form */
+        .add-review-section {
+            background: linear-gradient(120deg, #FEF5F1, #FFF8F4);
+            padding: 80px 0;
+        }
+
+        .review-form-container {
+            max-width: 700px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 32px;
+            padding: 40px;
+            box-shadow: 0 20px 35px rgba(0, 0, 0, 0.05);
+        }
+
+        .review-form-container h3 {
+            font-size: 1.8rem;
+            margin-bottom: 24px;
+            text-align: center;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 14px;
+            border: 1px solid #e2e8f0;
+            border-radius: 16px;
+            font-family: inherit;
+            font-size: 1rem;
+        }
+
+        .rating-select {
+            display: flex;
+            gap: 12px;
+            font-size: 1.5rem;
+            color: #cbd5e1;
+        }
+
+        .rating-select i {
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .rating-select i:hover,
+        .rating-select i.active {
+            color: #FFB800;
+        }
+
+        .submit-btn {
+            background: #E83C2E;
+            color: white;
+            border: none;
+            padding: 14px 32px;
+            border-radius: 48px;
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            width: 100%;
+            transition: 0.2s;
+        }
+
+        .submit-btn:hover {
+            background: #c02c1f;
+        }
+
+        /* No Results */
+        .no-results {
+            text-align: center;
+            padding: 60px;
+            background: white;
+            border-radius: 32px;
+        }
+
+        .no-results i {
+            font-size: 64px;
+            color: #cbd5e1;
+            margin-bottom: 20px;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            background: #0F2027;
+            padding: 60px 0;
+            color: white;
+            text-align: center;
+        }
+
+        .cta-section h2 {
+            font-size: 2rem;
+            margin-bottom: 16px;
+        }
+
+        /* Footer */
+        footer {
+            background: #0b161c;
+            padding: 40px 0;
+            color: #b0c4ce;
+        }
+
+        .footer-flex {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 30px;
+        }
+
+        @media (max-width: 768px) {
+            .hero-reviews h1 {
+                font-size: 2rem;
+            }
+            .reviews-grid {
+                grid-template-columns: 1fr;
+            }
+            .navbar {
+                flex-direction: column;
+                gap: 16px;
+            }
+            .nav-links {
+                gap: 20px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            .filters-wrapper {
+                flex-direction: column;
+            }
+            .review-form-container {
+                padding: 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="container">
+        <div class="navbar">
+            <a href="#" class="logo">
+                <div class="logo-icon"><i class="fas fa-car"></i></div>
+                <h1>Автошкола <span>ПРОдвижение</span></h1>
+            </a>
+            <ul class="nav-links">
+                <li><a href="#">Курсы</a></li>
+                <li><a href="#">Преимущества</a></li>
+                <li><a href="#">Инструкторы</a></li>
+                <li><a href="#" class="active">Отзывы</a></li>
+                <li><a href="#">Контакты</a></li>
+            </ul>
+            <button class="btn-header" id="openModalBtn">+7 (391) 222-33-44</button>
+        </div>
+    </div>
+</header>
+
+<main>
+    <section class="hero-reviews">
+        <div class="container">
+            <h1>Отзывы наших выпускников</h1>
+            <p>Более 2000 довольных учеников, которые стали уверенными водителями</p>
+            <div class="breadcrumb">
+                <a href="#">Главная</a> / <span>Отзывы</span>
+            </div>
+        </div>
+    </section>
+
+    <section class="rating-stats">
+        <div class="container">
+            <div class="stats-container">
+                <div class="overall-rating">
+                    <div class="rating-number">4.9</div>
+                    <div class="stars">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i>
+                    </div>
+                    <div>на основе 10 отзывов</div>
+                </div>
+                <div class="rating-bars">
+                    <div class="rating-bar-item"><div class="rating-bar-label">5 <i class="fas fa-star"></i></div><div class="rating-bar-bg"><div class="rating-bar-fill" style="width: 80%"></div></div><div class="rating-bar-count">8</div></div>
+                    <div class="rating-bar-item"><div class="rating-bar-label">4 <i class="fas fa-star"></i></div><div class="rating-bar-bg"><div class="rating-bar-fill" style="width: 10%"></div></div><div class="rating-bar-count">1</div></div>
+                    <div class="rating-bar-item"><div class="rating-bar-label">3 <i class="fas fa-star"></i></div><div class="rating-bar-bg"><div class="rating-bar-fill" style="width: 0%"></div></div><div class="rating-bar-count">0</div></div>
+                    <div class="rating-bar-item"><div class="rating-bar-label">2 <i class="fas fa-star"></i></div><div class="rating-bar-bg"><div class="rating-bar-fill" style="width: 0%"></div></div><div class="rating-bar-count">0</div></div>
+                    <div class="rating-bar-item"><div class="rating-bar-label">1 <i class="fas fa-star"></i></div><div class="rating-bar-bg"><div class="rating-bar-fill" style="width: 0%"></div></div><div class="rating-bar-count">0</div></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="filters-section">
+        <div class="container">
+            <div class="filters-wrapper">
+                <div class="filter-group">
+                    <form method="GET" action="" id="filterForm">
+                        <select name="course" class="filter-select" onchange="this.form.submit()">
+                            <option value="">Все курсы</option>
+                            <option value="Категория B">Категория B</option>
+                            <option value="Интенсив B">Интенсив B</option>
+                            <option value="Категория A">Категория A</option>
+                            <option value="Теория ПДД">Теория ПДД</option>
+                        </select>
+                        <select name="instructor" class="filter-select" onchange="this.form.submit()">
+                            <option value="">Все инструкторы</option>
+                            <option value="Алексей Степанов">Алексей Степанов</option>
+                            <option value="Дмитрий Орлов">Дмитрий Орлов</option>
+                            <option value="Игорь Кузнецов">Игорь Кузнецов</option>
+                            <option value="Елена Власова">Елена Власова</option>
+                            <option value="Мария Соколова">Мария Соколова</option>
+                            <option value="Сергей Морозов">Сергей Морозов</option>
+                        </select>
+                    </form>
+                </div>
+                <div class="filter-group">
+                    <a href="#" class="filter-btn active">5 ★</a>
+                    <a href="#" class="filter-btn">4 ★</a>
+                    <a href="#" class="filter-btn">3 ★</a>
+                    <a href="#" class="filter-btn reset-btn">Сбросить фильтры</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="reviews-section">
+        <div class="container">
+            <div class="reviews-grid">
+                <!-- Отзыв 1 -->
+                <div class="review-card">
+                    <div class="review-header">
+                        <img src="https://randomuser.me/api/portraits/women/1.jpg" alt="Анна Соколова" class="review-avatar">
+                        <div class="review-info">
+                            <h4>Анна Соколова <span class="verified-badge"><i class="fas fa-check-circle"></i> Выпускник</span></h4>
+                            <div class="review-date">15.02.2025</div>
+                        </div>
+                    </div>
+                    <div class="review-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                    <p class="review-text">Сдала экзамен в ГИБДД с первого раза! Инструктор Алексей очень спокойно и терпеливо объяснял все сложные моменты. Огромное спасибо автошколе за профессионализм!</p>
+                    <div class="review-meta"><span><i class="fas fa-graduation-cap"></i> Категория B</span><span><i class="fas fa-chalkboard-user"></i> Алексей Степанов</span><span><i class="fas fa-map-marker-alt"></i> Красноярск</span></div>
+                </div>
+                <!-- Отзыв 2 -->
+                <div class="review-card">
+                    <div class="review-header">
+                        <img src="https://img.freepik.com/premium-photo/young-blond-businessman-programmer-stretching-hands-after-working-hard-with-computer-darkened-office-glare-light-background_665183-27618.jpg?semt=ais_hybrid&w=740" alt="Максим Кузнецов" class="review-avatar">
+                        <div class="review-info"><h4>Максим Кузнецов <span class="verified-badge"><i class="fas fa-check-circle"></i> Выпускник</span></h4><div class="review-date">10.02.2025</div></div>
+                    </div>
+                    <div class="review-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                    <p class="review-text">Отличная автошкола! Гибкий график, удобное расположение, машины новые. Интенсив прошёл на ура, рекомендую всем друзьям! Дмитрий - лучший инструктор!</p>
+                    <div class="review-meta"><span><i class="fas fa-graduation-cap"></i> Интенсив B</span><span><i class="fas fa-chalkboard-user"></i> Дмитрий Орлов</span><span><i class="fas fa-map-marker-alt"></i> Красноярск</span></div>
+                </div>
+                <!-- Отзыв 3 -->
+                <div class="review-card">
+                    <div class="review-header">
+                        <img src="https://photocentra.ru/images/main66/662642_main.jpg" alt="Екатерина Лебедева" class="review-avatar">
+                        <div class="review-info"><h4>Екатерина Лебедева <span class="verified-badge"><i class="fas fa-check-circle"></i> Выпускник</span></h4><div class="review-date">05.02.2025</div></div>
+                    </div>
+                    <div class="review-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                    <p class="review-text">Отличная теория, тренажеры помогли преодолеть страх. Спасибо Игорю за профессионализм и терпение! Мотоцикл теперь моя любовь!</p>
+                    <div class="review-meta"><span><i class="fas fa-graduation-cap"></i> Категория A</span><span><i class="fas fa-chalkboard-user"></i> Игорь Кузнецов</span><span><i class="fas fa-map-marker-alt"></i> Красноярск</span></div>
+                </div>
+                <!-- Отзыв 4 -->
+                <div class="review-card">
+                    <div class="review-header">
+                        <img src="https://img.freepik.com/premium-photo/portrait-handsome-young-guy-blue-t-shirt-street_114106-2695.jpg?semt=ais_hybrid&w=740&q=80" alt="Дмитрий Волков" class="review-avatar">
+                        <div class="review-info"><h4>Дмитрий Волков <span class="verified-badge"><i class="fas fa-check-circle"></i> Выпускник</span></h4><div class="review-date">28.01.2025</div></div>
+                    </div>
+                    <div class="review-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                    <p class="review-text">Елена - настоящий профессионал и психолог! Я очень боялся садиться за руль, но она помогла мне преодолеть страх. Теперь вожу уверенно. Спасибо огромное!</p>
+                    <div class="review-meta"><span><i class="fas fa-graduation-cap"></i> Категория B</span><span><i class="fas fa-chalkboard-user"></i> Елена Власова</span><span><i class="fas fa-map-marker-alt"></i> Красноярск</span></div>
+                </div>
+                <!-- Отзыв 5 -->
+                <div class="review-card">
+                    <div class="review-header">
+                        <img src="https://randomuser.me/api/portraits/women/5.jpg" alt="Ольга Новикова" class="review-avatar">
+                        <div class="review-info"><h4>Ольга Новикова <span class="verified-badge"><i class="fas fa-check-circle"></i> Выпускник</span></h4><div class="review-date">20.01.2025</div></div>
+                    </div>
+                    <div class="review-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                    <p class="review-text">Мария - прекрасный преподаватель теории! Всегда понятно и интересно объясняет. Благодаря её методике я сдала теорию на 100%! Огромное спасибо!</p>
+                    <div class="review-meta"><span><i class="fas fa-graduation-cap"></i> Теория ПДД</span><span><i class="fas fa-chalkboard-user"></i> Мария Соколова</span><span><i class="fas fa-map-marker-alt"></i> Красноярск</span></div>
+                </div>
+                <!-- Отзыв 6 -->
+                <div class="review-card">
+                    <div class="review-header">
+                        <img src="https://randomuser.me/api/portraits/men/6.jpg" alt="Александр Морозов" class="review-avatar">
+                        <div class="review-info"><h4>Александр Морозов <span class="verified-badge"><i class="fas fa-check-circle"></i> Выпускник</span></h4><div class="review-date">15.01.2025</div></div>
+                    </div>
+                    <div class="review-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                    <p class="review-text">Сергей - мастер своего дела! Особенно помог с парковкой, теперь паркуюсь где угодно. Рекомендую всем, кто хочет научиться уверенно водить!</p>
+                    <div class="review-meta"><span><i class="fas fa-graduation-cap"></i> Интенсив B</span><span><i class="fas fa-chalkboard-user"></i> Сергей Морозов</span><span><i class="fas fa-map-marker-alt"></i> Красноярск</span></div>
+                </div>
+                <!-- Отзыв 7 -->
+                <div class="review-card">
+                    <div class="review-header">
+                        <img src="https://randomuser.me/api/portraits/women/7.jpg" alt="Татьяна Воробьева" class="review-avatar">
+                        <div class="review-info"><h4>Татьяна Воробьева <span class="verified-badge"><i class="fas fa-check-circle"></i> Выпускник</span></h4><div class="review-date">10.01.2025</div></div>
+                    </div>
+                    <div class="review-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="far fa-star"></i></div>
+                    <p class="review-text">Хорошая автошкола, все понравилось. Немного сложно давалась параллельная парковка, но инструктор помог разобраться. Сдала со второго раза, но это моя вина - волновалась.</p>
+                    <div class="review-meta"><span><i class="fas fa-graduation-cap"></i> Категория B</span><span><i class="fas fa-chalkboard-user"></i> Алексей Степанов</span><span><i class="fas fa-map-marker-alt"></i> Красноярск</span></div>
+                </div>
+                <!-- Отзыв 8 -->
+                <div class="review-card">
+                    <div class="review-header">
+                        <img src="https://randomuser.me/api/portraits/men/8.jpg" alt="Иван Смирнов" class="review-avatar">
+                        <div class="review-info"><h4>Иван Смирнов <span class="verified-badge"><i class="fas fa-check-circle"></i> Выпускник</span></h4><div class="review-date">05.01.2025</div></div>
+                    </div>
+                    <div class="review-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                    <p class="review-text">Лучший инструктор по мотоциклам! Игорь научил меня не просто ездить, а чувствовать мотоцикл. Занятия проходят на высшем уровне. Рекомендую!</p>
+                    <div class="review-meta"><span><i class="fas fa-graduation-cap"></i> Категория A</span><span><i class="fas fa-chalkboard-user"></i> Игорь Кузнецов</span><span><i class="fas fa-map-marker-alt"></i> Красноярск</span></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="add-review-section">
+        <div class="container">
+            <div class="review-form-container">
+                <h3>Оставить отзыв</h3>
+                <form id="reviewForm">
+                    <div class="form-group"><label>Ваше имя *</label><input type="text" id="reviewName" required placeholder="Иван Иванов"></div>
+                    <div class="form-group"><label>Курс обучения *</label><select id="reviewCourse" required><option value="">Выберите курс</option><option>Категория B</option><option>Категория A</option><option>Интенсив B</option><option>Теория ПДД</option></select></div>
+                    <div class="form-group"><label>Инструктор</label><select id="reviewInstructor"><option value="">Выберите инструктора</option><option>Алексей Степанов</option><option>Елена Власова</option><option>Дмитрий Орлов</option><option>Игорь Кузнецов</option><option>Мария Соколова</option><option>Сергей Морозов</option></select></div>
+                    <div class="form-group"><label>Оценка *</label><div class="rating-select" id="ratingSelect"><i class="far fa-star" data-rating="1"></i><i class="far fa-star" data-rating="2"></i><i class="far fa-star" data-rating="3"></i><i class="far fa-star" data-rating="4"></i><i class="far fa-star" data-rating="5"></i></div><input type="hidden" id="reviewRating" required></div>
+                    <div class="form-group"><label>Ваш отзыв *</label><textarea id="reviewText" rows="4" required placeholder="Расскажите о своем опыте обучения..."></textarea></div>
+                    <button type="submit" class="submit-btn">Отправить отзыв</button>
+                </form>
+                <p style="font-size: 0.8rem; color: #94a3b8; text-align: center; margin-top: 16px;">После модерации ваш отзыв появится на сайте</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="cta-section" id="contacts">
+        <div class="container">
+            <h2>Хотите оставить свой отзыв?</h2>
+            <p>Поделитесь впечатлениями о нашем обучении</p>
+        </div>
+    </section>
+</main>
+
+<footer>
+    <div class="container footer-flex">
+        <div><div class="logo-icon" style="background:#E83C2E; display: inline-flex; margin-bottom: 12px;"><i class="fas fa-car"></i></div><p>© 2025 Автошкола "ПРОдвижение"<br>Красноярск, ул. Ленина, 152</p></div>
+        <div><h4>Навигация</h4><ul style="list-style: none; margin-top: 8px;"><li><a href="#" style="color:#b0c4ce; text-decoration: none;">Главная</a></li><li><a href="#" style="color:#b0c4ce; text-decoration: none;">Курсы</a></li><li><a href="#" style="color:#b0c4ce; text-decoration: none;">Инструкторы</a></li></ul></div>
+        <div><h4>Контакты</h4><p><i class="fas fa-phone"></i> +7 (391) 222-33-44</p><p><i class="fab fa-whatsapp"></i> +7 (923) 111-22-33</p><p><i class="fab fa-telegram"></i> @avtoshkola_kras</p></div>
+    </div>
+</footer>
+
+<div id="simpleModal" style="display: none; position: fixed; top:0; left:0; width:100%; height:100%; background: rgba(0,0,0,0.6); align-items: center; justify-content: center; z-index: 1000;">
+    <div style="background: white; max-width: 380px; padding: 30px; border-radius: 32px; text-align: center;">
+        <i class="fas fa-phone-alt" style="font-size: 40px; color:#E83C2E;"></i>
+        <h3 style="margin: 20px 0 10px;">Свяжитесь с нами</h3>
+        <p>Позвоните по номеру:<br><strong>+7 (391) 222-33-44</strong><br>или оставьте заявку на сайте.</p>
+        <button id="closeModal" style="background: #E83C2E; color: white; border: none; padding: 10px 28px; border-radius: 40px; margin-top: 12px; cursor: pointer;">Закрыть</button>
+    </div>
+</div>
+
+<script>
+    const modal = document.getElementById('simpleModal');
+    const openBtn = document.getElementById('openModalBtn');
+    const closeModalBtn = document.getElementById('closeModal');
+    function showModal() { modal.style.display = 'flex'; }
+    function hideModal() { modal.style.display = 'none'; }
+    if (openBtn) openBtn.addEventListener('click', showModal);
+    if (closeModalBtn) closeModalBtn.addEventListener('click', hideModal);
+    window.addEventListener('click', (e) => { if (e.target === modal) hideModal(); });
+    
+    // Форма отзыва
+    const reviewForm = document.getElementById('reviewForm');
+    const ratingSelect = document.getElementById('ratingSelect');
+    const reviewRating = document.getElementById('reviewRating');
+    let selectedRating = 0;
+    if (ratingSelect) {
+        const stars = ratingSelect.querySelectorAll('i');
+        stars.forEach(star => {
+            star.addEventListener('click', function() {
+                selectedRating = parseInt(this.dataset.rating);
+                reviewRating.value = selectedRating;
+                stars.forEach((s, index) => {
+                    if (index < selectedRating) { s.className = 'fas fa-star'; s.style.color = '#FFB800'; }
+                    else { s.className = 'far fa-star'; s.style.color = '#cbd5e1'; }
+                });
+            });
+        });
+    }
+    if (reviewForm) {
+        reviewForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const name = document.getElementById('reviewName').value;
+            const course = document.getElementById('reviewCourse').value;
+            const text = document.getElementById('reviewText').value;
+            if (!name || !course || !text || selectedRating === 0) { alert('Пожалуйста, заполните все обязательные поля'); return; }
+            alert('✅ Спасибо за ваш отзыв! Он будет опубликован после модерации.');
+            reviewForm.reset();
+            selectedRating = 0;
+            if (ratingSelect) ratingSelect.querySelectorAll('i').forEach(star => { star.className = 'far fa-star'; star.style.color = '#cbd5e1'; });
+            reviewRating.value = '';
+        });
+    }
+</script>
+</body>
+</html>
